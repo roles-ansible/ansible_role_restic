@@ -255,14 +255,6 @@ Available variables:
 | `start_limit_interval` |       no                  | The interval during which we limit the retries for the backup. Defaults to 60 |
 | `restartsec`    |              no                  | Configures the time to sleep before restarting a backup.  Takes a unit-less value in seconds, or a time span value such as "5min 20s". Defaults to 60s. |
 | `restartmaxdelaysec`  |        no                  | Configures the longest time to sleep before restarting a service. Defaults to 3600s |
-<<<<<<< HEAD
-=======
-| `retry`           |            no                  | In case the backup script fails, instruct systemd to retry starting the service. |
-| `start_limit_burst` |          no                  | How many times the backup can be retried during the `start_limit_interval`. Defaults to 3 |
-| `start_limit_interval` |       no                  | The interval during which we limit the retries for the backup. Defaults to 60 |
-| `restartsec`    |              no                  | Configures the time to sleep before restarting a backup.  Takes a unit-less value in seconds, or a time span value such as "5min 20s". Defaults to 60s. |
-| `restartmaxdelaysec`  |        no                  | Configures the longest time to sleep before restarting a service. Defaults to 3600s |
->>>>>>> 557ac2b (Configure the retry conditions in case a backup fails.)
 
 Example:
 ```yaml
