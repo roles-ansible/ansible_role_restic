@@ -63,6 +63,9 @@ ansible-galaxy install roles-ansible.restic
 ## Requirements
 
 * bzip2
+* The `community.general` collection on the controller for `community.general.capabilities`.
+  If it is missing, install a version compatible with your ansible-core release using
+  `ansible-galaxy collection install community.general`.
 
 ## Role Variables
 
