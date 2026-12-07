@@ -336,6 +336,32 @@ This role does not have any other ansible role as dependency.
         schedule_oncalendar: '*-*-* 01:00:00'
 ```
 
+## Tesing 
+
+GitHub Actions runs tests in parallel across different operating systems. However, developers usually need to test only one image, and only occasionally need to test all supported images.
+
+To set up the Molecule environment, install the following packages:
+
+```bash
+python3.13 -m pip install ansible molecule 'molecule-plugins[docker]' docker pytest-testinfra
+```
+
+To test a single image locally, set `MOLECULE_DISTRO` to the desired distribution and run `molecule test`:
+
+```bash
+MOLECULE_DISTRO=ubuntu2404 molecule test
+```
+
+To test all supported images, run:
+
+```bash
+DISTROS=(ubuntu2404 debian12 rockylinux9)
+for distro in "${DISTROS[@]}"; do
+  echo "Testing ${distro}"
+  MOLECULE_DISTRO="$distro" molecule test
+done
+```
+
 ## License
 
 This project is under the MIT License. See the [LICENSE](LICENSE) file for the full license text.

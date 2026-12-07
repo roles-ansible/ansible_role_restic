@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         distro:
-          - ubuntu2204
+          - ubuntu2404
           # - debian12
           # - rockylinux9
 
