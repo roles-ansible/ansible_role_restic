@@ -18,6 +18,9 @@
         scheduled: true
         schedule_oncalendar: '*-*-* 01:00:00'
 
+    # useful for debug
+    restic_no_log: false
+
   pre_tasks:
     - name: Update apt cache.
       ansible.builtin.apt:
