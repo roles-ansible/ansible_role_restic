@@ -1,0 +1,30 @@
+---
+- name: Converge
+  hosts: all
+  gather_facts: true
+  vars:
+    # Using example vars from README:
+    restic_create_schedule: true
+    restic_repos:
+      local:
+        location: '/mnt/backup'
+        password: 'ChangM3'
+        init: true
+    restic_backups:
+      home:
+        name: home
+        repo: local
+        src: /home/
+        scheduled: true
+        schedule_oncalendar: '*-*-* 01:00:00'
+
+  pre_tasks:
+    - name: Update apt cache.
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 600
+      when: ansible_facts.os_family == 'Debian'
+      changed_when: false
+
+  roles:
+    - role: do1jlr.restic
