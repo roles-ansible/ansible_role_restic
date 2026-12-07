@@ -11,15 +11,18 @@
         password: 'ChangM3'
         init: true
     restic_backups:
-      home:
-        name: home
+      test_ci:
+        name: test_ci
         repo: local
-        src: /home/
+        src: /opt/restic/
         scheduled: true
-        schedule_oncalendar: '*-*-* 01:00:00'
+        schedule_oncalendar: '*-01-01 01:00:00'
 
     # useful for debug
     restic_no_log: false
+    # run test backup immediately
+    # restic_backup_now : true
+    # restic_run_check: true
 
   pre_tasks:
     - name: Update apt cache.
