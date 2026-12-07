@@ -16,7 +16,7 @@ jobs:
       matrix:
         distro:
           - ubuntu2404
-          # - debian12
+          - debian12
           # - rockylinux9
 
     steps:
