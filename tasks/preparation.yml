@@ -30,3 +30,8 @@
   ansible.builtin.stat:
     path: '{{ restic_install_path }}/restic'
   register: restic_installed
+
+- name: (PREPARE) Ensure bzip2 is installed
+  ansible.builtin.package:
+    name: bzip2
+    state: present
