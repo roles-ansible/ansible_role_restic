@@ -251,7 +251,7 @@ set -uxo pipefail
 {% if item.pre_backup_cmd is defined %}
   {{ item.pre_backup_cmd }} {{ pre_backup_cmd_output_log }}
 
-$PRE_CMD_EXIT_CODE=$?
+PRE_CMD_EXIT_CODE=$?
 
 if [[ $PRE_CMD_EXIT_CODE -eq 0 ]]
 then
@@ -265,6 +265,8 @@ else
       {%- endif -%}
       {{ ' ' }}Please repair the restic-{{ item.name | replace(' ', '') }} job."
     {% endif %}
+    rm -f "$pid"
+    exit "$PRE_CMD_EXIT_CODE"
 fi
 {% endif %}
 

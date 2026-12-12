@@ -17,6 +17,13 @@
         src: /opt/restic/
         scheduled: true
         schedule_oncalendar: '*-01-01 01:00:00'
+      test_pre_backup_failure:
+        name: test_pre_backup_failure
+        repo: local
+        src: /opt/restic/
+        scheduled: false
+        pre_backup_cmd: /bin/false
+        monitoring_call: touch /opt/restic/log/test_pre_backup_failure-monitoring
 
     # useful for debug
     restic_no_log: false

@@ -224,7 +224,7 @@ Available variables:
 | `stdin`            |              no               | Is this backup created from a [stdin](https://restic.readthedocs.io/en/stable/040_backup.html#reading-data-from-stdin)? |
 | `stdin_cmd`        | no (yes if `stdin` == `true`) | The command to produce the stdin. |
 | `stdin_filename`   |              no               | The filename used in the repository. |
-| `pre_backup_cmd`   |              no               | A command to run before backup, typically used to dump databases to disk |
+| `pre_backup_cmd`   |              no               | A command to run before backup, typically used to dump databases to disk. A nonzero exit aborts the job immediately. |
 | `post_backup_cmd`   |              no               | A command to run after backup, typically used to cleanup database dumps on disk |
 | `tags`             |              no               | Array of default tags  |
 | `keep_last`        |              no               | If set, only keeps the last n snapshots.  |
@@ -335,7 +335,7 @@ This role does not have any other ansible role as dependency.
         schedule_oncalendar: '*-*-* 01:00:00'
 ```
 
-## Tesing 
+## Testing 
 
 GitHub Actions runs tests in parallel across different operating systems. However, developers usually need to test only one image, and only occasionally need to test all supported images.
 
