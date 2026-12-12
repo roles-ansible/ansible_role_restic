@@ -335,7 +335,7 @@ This role does not have any other ansible role as dependency.
         schedule_oncalendar: '*-*-* 01:00:00'
 ```
 
-## Tesing 
+## Testing 
 
 GitHub Actions runs tests in parallel across different operating systems. However, developers usually need to test only one image, and only occasionally need to test all supported images.
 
