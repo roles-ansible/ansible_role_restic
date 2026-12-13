@@ -1,3 +1,5 @@
 .cache
 .DS_Store
 .ansible
+**/__pycache__/**
+.venv/

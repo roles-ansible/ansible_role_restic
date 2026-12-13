@@ -35,3 +35,19 @@ def test_backup_script_run_and_logs(host):
 
     assert not missing, f"Expected log files were not created: {missing}"
 
+
+def test_failed_pre_backup_command_aborts_backup(host):
+    job_name = "test_pre_backup_failure"
+    result = host.run("bash %s", f"{RESTIC_DIR}/backup-{job_name}.sh")
+
+    observed = {
+        "script_failed": result.rc != 0,
+        "backup_ran": host.file(f"{LOG_DIR}/{job_name}-backup-result.log").exists,
+        "monitoring_ran": host.file(f"{LOG_DIR}/{job_name}-monitoring").exists,
+    }
+    assert observed == {
+        "script_failed": True,
+        "backup_ran": False,
+        "monitoring_ran": False,
+    }, f"Exit code: {result.rc}\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+
