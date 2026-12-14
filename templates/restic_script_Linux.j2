@@ -102,6 +102,7 @@ BACKUP_SOURCE='{{ item.src| join(' ') }}'
 {% endif %}
 
 PRE_CMD_EXIT_CODE=0
+FORGET_EXIT_CODE=0
 POST_CMD_EXIT_CODE=0
 
 {% if item.lvm is defined %}
@@ -326,6 +327,7 @@ esac
 {#
   Define stdin forget commands
 #}
+{% if not (item.skip_forget is defined and item.skip_forget) %}
 {{ restic_install_path }}/restic forget {{ paths(item) }} {{ retention_pattern(item) }} {% if item.prune is defined and item.prune == true %}--prune{% endif %} {% if item.forget_extra_args is defined %}{{ item.forget_extra_args }}{% endif %} {{ forget_output_log }}
 
 FORGET_EXIT_CODE=$?
@@ -349,6 +351,7 @@ else
       {{ ' ' }}Please repair the restic-{{ item.name | replace(' ', '') }} job."
     {% endif %}
 fi
+{% endif %}
 
 {#
   post_backup_cmd was previously named past_backup_cmd,
