@@ -335,12 +335,6 @@ FORGET_EXIT_CODE=$?
 if [[ $FORGET_EXIT_CODE -eq 0 ]]
 then
     echo "$(date -u '+%Y-%m-%d %H:%M:%S') OK" {{ forget_result_log }}
-    {% if item.monitoring_call is defined %}
-    # Only call monitoring if backup also succeeded (exit code 0 or 3)
-    if [[ $BACKUP_EXIT_CODE -eq 0 ]]; then
-        {{ item.monitoring_call }}
-    fi
-    {% endif %}
 else
     echo "$(date -u '+%Y-%m-%d %H:%M:%S') ERROR" {{ forget_result_log }}
     {% if item.mail_on_error is defined and item.mail_on_error == true %}
@@ -350,6 +344,13 @@ else
       {%- endif -%}
       {{ ' ' }}Please repair the restic-{{ item.name | replace(' ', '') }} job."
     {% endif %}
+fi
+{% endif %}
+
+{% if item.monitoring_call is defined %}
+# Only call monitoring if backup succeeded and forget succeeded (or was skipped)
+if [[ $BACKUP_EXIT_CODE -eq 0 ]] && [[ $FORGET_EXIT_CODE -eq 0 ]]; then
+    {{ item.monitoring_call }}
 fi
 {% endif %}
 
