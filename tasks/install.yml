@@ -29,6 +29,7 @@
         path: "{{ restic_download_path }}/bin/restic-{{ restic_version }}"
         capability: cap_dac_read_search=+ep
         state: present
+      when: restic_user != 'root'
 
     - name: (INSTALL) Test the binary
       ansible.builtin.command: "{{ restic_bin_path }} version"
