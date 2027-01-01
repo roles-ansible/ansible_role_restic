@@ -1,4 +1,7 @@
 ---
+# Keep role parameters intact and use the same list for scripts and scheduling.
+restic__backups: "{{ restic_backups | dict2items | map(attribute='value') | list if restic_backups is mapping else restic_backups }}"
+
 restic_os_variables:
   files:
     - '{{ ansible_facts["distribution"] }}-{{ ansible_facts["distribution_version"] }}.yml'
