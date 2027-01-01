@@ -1,10 +1,4 @@
 ---
-- name: (BACKUP) reformat dict if necessary
-  ansible.builtin.set_fact:
-    restic_backups: "{{ restic_backups | default([]) | map('extract', restic_backups) | list }}"
-  when:
-    - restic_backups | type_debug == "dict"
-
 - name: (BACKUP) Create backup credentials
   ansible.builtin.template:
     src: restic_access_Linux.j2
@@ -13,7 +7,7 @@
     owner: '{{ restic_dir_owner }}'
     group: '{{ restic_dir_group }}'
   no_log: "{{ restic_no_log }}"
-  with_items: '{{ restic_backups }}'
+  with_items: '{{ restic__backups }}'
   when:
     - item.name is defined
     - item.src is defined or item.stdin is defined
@@ -28,7 +22,7 @@
     owner: '{{ restic_dir_owner }}'
     group: '{{ restic_dir_group }}'
   no_log: "{{ restic_no_log }}"
-  with_items: '{{ restic_backups }}'
+  with_items: '{{ restic__backups }}'
   when:
     - item.name is defined
     - item.src is defined or item.stdin is defined

@@ -10,7 +10,7 @@
         location: '/mnt/backup'
         password: 'ChangM3'
         init: true
-    restic_backups:
+    test_backups:
       test_ci:
         name: test_ci
         repo: local
@@ -41,3 +41,5 @@
 
   roles:
     - role: do1jlr.restic
+      # Role parameters take precedence over set_fact.
+      restic_backups: "{{ test_backups }}"
